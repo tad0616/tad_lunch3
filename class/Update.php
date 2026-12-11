@@ -2,6 +2,8 @@
 
 namespace XoopsModules\Tad_lunch3;
 
+defined('XOOPS_ROOT_PATH') || exit('Restricted access');
+
 /*
 Update Class Definition
 

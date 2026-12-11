@@ -20,38 +20,37 @@ $modversion = [];
 global $xoopsConfig;
 
 //---模組基本資訊---//
-$modversion['name'] = _MI_TADLUNCH3_NAME;
-// $modversion['version'] = '2.4';
-$modversion['version'] = $_SESSION['xoops_version'] >= 20511 ? '3.0.0-Stable' : '3.0';
+$modversion['name']        = _MI_TADLUNCH3_NAME;
+$modversion['version']     = (isset($_SESSION['xoops_version']) && $_SESSION['xoops_version'] >= 20511) ? '3.1.0-Stable' : '3.1';
 $modversion['description'] = _MI_TADLUNCH3_DESC;
-$modversion['author'] = _MI_TADLUNCH3_AUTHOR;
-$modversion['credits'] = _MI_TADLUNCH3_CREDITS;
-$modversion['help'] = 'page=help';
-$modversion['license'] = 'GPL see LICENSE';
-$modversion['image'] = 'images/logo.png';
-$modversion['dirname'] = basename(__DIR__);
+$modversion['author']      = _MI_TADLUNCH3_AUTHOR;
+$modversion['credits']     = _MI_TADLUNCH3_CREDITS;
+$modversion['help']        = 'page=help';
+$modversion['license']     = 'GPL see LICENSE';
+$modversion['image']       = 'images/logo.png';
+$modversion['dirname']     = basename(__DIR__);
 
 //---模組狀態資訊---//
-$modversion['release_date'] = '2024-12-12';
-$modversion['module_website_url'] = 'https://tad0616.net';
+$modversion['release_date']        = '2026-06-24';
+$modversion['module_website_url']  = 'https://tad0616.net';
 $modversion['module_website_name'] = _MI_TADLUNCH3_AUTHOR_WEB;
-$modversion['module_status'] = 'release';
-$modversion['author_website_url'] = 'https://tad0616.net';
+$modversion['module_status']       = 'release';
+$modversion['author_website_url']  = 'https://tad0616.net';
 $modversion['author_website_name'] = _MI_TADLUNCH3_AUTHOR_WEB;
-$modversion['min_php'] = '5.4';
-$modversion['min_xoops'] = '2.5.10';
+$modversion['min_php']             = '8.3';
+$modversion['min_xoops']           = '2.5.11';
 
 //---paypal資訊---//
 $modversion['paypal'] = [
-    'business' => 'tad0616@gmail.com',
-    'item_name' => 'Donation : ' . _MI_TAD_WEB,
-    'amount' => 0,
+    'business'      => 'tad0616@gmail.com',
+    'item_name'     => 'Donation : ' . _MI_TAD_WEB,
+    'amount'        => 0,
     'currency_code' => 'USD',
 ];
 
 //---安裝設定---//
-$modversion['onInstall'] = 'include/onInstall.php';
-$modversion['onUpdate'] = 'include/onUpdate.php';
+$modversion['onInstall']   = 'include/onInstall.php';
+$modversion['onUpdate']    = 'include/onUpdate.php';
 $modversion['onUninstall'] = 'include/onUninstall.php';
 
 //---啟動後台管理界面選單---//
@@ -59,12 +58,12 @@ $modversion['system_menu'] = 1;
 
 //---資料表架構---//
 $modversion['sqlfile']['mysql'] = 'sql/mysql.sql';
-$modversion['tables'] = ['tad_lunch3_data_center'];
+$modversion['tables']           = ['tad_lunch3_data_center'];
 
 //---管理介面設定---//
-$modversion['hasAdmin'] = 1;
+$modversion['hasAdmin']   = 1;
 $modversion['adminindex'] = 'admin/main.php';
-$modversion['adminmenu'] = 'admin/menu.php';
+$modversion['adminmenu']  = 'admin/menu.php';
 
 //---使用者主選單設定---//
 $modversion['hasMain'] = 1;
@@ -76,13 +75,13 @@ $modversion['templates'] = [
 
 $modversion['blocks'] = [
     1 => [
-        'file' => 'tad_lunch3_today.php',
-        'name' => _MI_TAD_LUNCH3_TODAY_BLOCK_NAME,
+        'file'        => 'tad_lunch3_today.php',
+        'name'        => _MI_TAD_LUNCH3_TODAY_BLOCK_NAME,
         'description' => _MI_TAD_LUNCH3_TODAY_BLOCK_DESC,
-        'show_func' => 'tad_lunch3_today',
-        'template' => 'tad_lunch3_today.tpl',
-        'edit_func' => 'tad_lunch3_today_edit',
-        'options' => '150px|150px|font-size: 1rem;|font-size: 0.8rem;|0|#FAB333|#009688|64736421||font-size:1.3rem;|1|' . _MI_TAD_LUNCH3_TODAY_BLOCK_ANNOTATED,
+        'show_func'   => 'tad_lunch3_today',
+        'template'    => 'tad_lunch3_today.tpl',
+        'edit_func'   => 'tad_lunch3_today_edit',
+        'options'     => '150px|150px|font-size: 1rem;|font-size: 0.8rem;|0|#7a4a00|#005a52|64736421||font-size:1.3rem;|1|' . _MI_TAD_LUNCH3_TODAY_BLOCK_ANNOTATED,
     ],
 ];
 

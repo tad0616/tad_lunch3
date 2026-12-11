@@ -3,6 +3,7 @@ use XoopsModules\Tadtools\EasyResponsiveTabs;
 use XoopsModules\Tadtools\MColorPicker;
 use XoopsModules\Tadtools\TadDataCenter;
 use XoopsModules\Tadtools\Utility;
+use XoopsModules\Tad_lunch3\Tools;
 
 if (!class_exists('XoopsModules\Tadtools\TadDataCenter')) {
     require XOOPS_ROOT_PATH . '/modules/tadtools/preloads/autoloader.php';
@@ -14,17 +15,20 @@ function tad_lunch3_today($options)
 
     $TadLunch3ModuleConfig = Utility::getXoopsModuleConfig('tad_lunch3');
 
-    $SchoolIdArr = explode(';', $TadLunch3ModuleConfig['SchoolId']);
-    $block['lunch_note'] = $TadLunch3ModuleConfig['lunch_note'];
+    $schoolIdCfg         = (string) ($TadLunch3ModuleConfig['SchoolId'] ?? '');
+    $SchoolIdArr         = array_values(array_filter(array_map('trim', explode(';', $schoolIdCfg)), static fn($v) => '' !== $v));
+    $block['lunch_note'] = (string) ($TadLunch3ModuleConfig['lunch_note'] ?? '');
 
     $TadDataCenter = new TadDataCenter('tad_lunch3');
 
     $block['options'] = $options;
 
-    $period = date('Y-m-d');
+    $period          = date('Y-m-d');
     $block['period'] = $period;
+    $block['school'] = [];
 
-    $school_arr = explode(',', $options[7]);
+    $opt7       = (string) ($options[7] ?? '');
+    $school_arr = array_values(array_filter(array_map('trim', explode(',', $opt7)), static fn($v) => '' !== $v));
 
     $same_id = array_intersect($SchoolIdArr, $school_arr);
     if (empty($same_id)) {
@@ -40,26 +44,27 @@ function tad_lunch3_today($options)
         $TadDataCenter->set_col('SchoolId', $SchoolId);
         $data = $TadDataCenter->getData($period);
 
-        if (isset($data[$period][0]) && false !== mb_strpos($data[$period][0], 'BatchDataId')) {
-            $block['school'][$SchoolId] = json_decode($data[$period][0], true);
-            Utility::test($block, 'data', 'dd');
+        if (isset($data[$period][0]) && false !== mb_strpos((string) $data[$period][0], 'BatchDataId')) {
+            $decoded                    = json_decode((string) $data[$period][0], true);
+            $block['school'][$SchoolId] = is_array($decoded) ? $decoded : [];
         } else {
-            $json1 = Utility::vita_get_url_content("https://fatraceschool.k12ea.gov.tw/school/{$SchoolId}");
+            $json1 = Tools::get_lunch_content("https://fatraceschool.k12ea.gov.tw/school/{$SchoolId}");
             if ($json1) {
-                $school = json_decode($json1, true);
-                $block['school'][$SchoolId] = $school['data'];
+                $school                     = json_decode($json1, true);
+                $block['school'][$SchoolId] = (is_array($school) && isset($school['data']) && is_array($school['data'])) ? $school['data'] : [];
 
-                $json2 = Utility::vita_get_url_content("https://fatraceschool.k12ea.gov.tw/offered/meal?SchoolId={$SchoolId}&period={$period}&KitchenId=all");
+                $json2 = Tools::get_lunch_content("https://fatraceschool.k12ea.gov.tw/offered/meal?SchoolId={$SchoolId}&period={$period}&KitchenId=all");
                 if ($json2) {
                     $meal = json_decode($json2, true);
-                    if ($meal['data']) {
+                    if (is_array($meal) && !empty($meal['data']) && is_array($meal['data'])) {
                         $block['school'][$SchoolId]['meal'] = $meal['data'];
 
                         $j = 0;
                         foreach ($meal['data'] as $m) {
-                            $json3 = Utility::vita_get_url_content("https://fatraceschool.k12ea.gov.tw/dish?BatchDataId={$m['BatchDataId']}");
-                            $dish = json_decode($json3, true);
-                            $block['school'][$SchoolId]['meal'][$j]['dish'] = $dish['data'];
+                            $batchId                                        = $m['BatchDataId'] ?? '';
+                            $json3                                          = Tools::get_lunch_content("https://fatraceschool.k12ea.gov.tw/dish?BatchDataId={$batchId}");
+                            $dish                                           = $json3 ? json_decode($json3, true) : null;
+                            $block['school'][$SchoolId]['meal'][$j]['dish'] = (is_array($dish) && isset($dish['data']) && is_array($dish['data'])) ? $dish['data'] : [];
                             $j++;
                         }
 
@@ -79,19 +84,22 @@ function tad_lunch3_today($options)
                 $TadDataCenter->saveCustomData([$period => $lunch_error]);
             }
         }
-        if ($options[8]) {
+        if (!empty($options[8])) {
             $block['school'][$SchoolId]['SchoolName'] = $options[8];
         }
+
+        $safeId          = preg_replace('/[^A-Za-z0-9_-]/', '', $SchoolId);
+        $responsive_tabs = new EasyResponsiveTabs("#blockLunch3Tab_{$safeId}");
+        $responsive_tabs->render();
+        $kitchenTab = new EasyResponsiveTabs("#blockKitchenTab_{$safeId}");
+        $kitchenTab->render();
     }
 
-    $block['title_css'] = $options[9];
-    $block['show_kitchen'] = $options[10];
-    $block['annotated_text'] = $options[11];
+    $block['title_css']      = (string) ($options[9] ?? '');
+    $block['show_kitchen']   = (string) ($options[10] ?? '1');
+    $block['annotated_text'] = (string) ($options[11] ?? '');
+    $block['xoops_token']    = isset($GLOBALS['xoopsSecurity']) ? $GLOBALS['xoopsSecurity']->getTokenHTML() : '';
 
-    $responsive_tabs = new EasyResponsiveTabs('#lunch3Tab');
-    $responsive_tabs->render();
-    $kitchenTab = new EasyResponsiveTabs('#kitchenTab');
-    $kitchenTab->render();
     return $block;
 }
 
@@ -192,18 +200,31 @@ function tad_lunch3_today($options)
 //區塊編輯函式 (tad_lunch3_today_edit)
 function tad_lunch3_today_edit($options)
 {
-
     $MColorPicker = new MColorPicker('.color-picker');
     $MColorPicker->render('bootstrap');
 
-    $opt = block_schoolid($options[7]);
+    $opt0  = htmlspecialchars((string) ($options[0] ?? '150px'), ENT_QUOTES, 'UTF-8');
+    $opt1  = htmlspecialchars((string) ($options[1] ?? '150px'), ENT_QUOTES, 'UTF-8');
+    $opt2  = htmlspecialchars((string) ($options[2] ?? 'font-size: 1rem;'), ENT_QUOTES, 'UTF-8');
+    $opt3  = htmlspecialchars((string) ($options[3] ?? 'font-size: 0.8rem;'), ENT_QUOTES, 'UTF-8');
+    $opt4  = (string) ($options[4] ?? '0');
+    $opt5  = htmlspecialchars((string) ($options[5] ?? '#7a4a00'), ENT_QUOTES, 'UTF-8');
+    $opt6  = htmlspecialchars((string) ($options[6] ?? '#005a52'), ENT_QUOTES, 'UTF-8');
+    $opt7  = (string) ($options[7] ?? '');
+    $opt7h = htmlspecialchars($opt7, ENT_QUOTES, 'UTF-8');
+    $opt8  = htmlspecialchars((string) ($options[8] ?? ''), ENT_QUOTES, 'UTF-8');
+    $opt9  = htmlspecialchars((string) ($options[9] ?? 'font-size:1.3rem;'), ENT_QUOTES, 'UTF-8');
+    $opt10 = (string) ($options[10] ?? '1');
+    $opt11 = htmlspecialchars((string) ($options[11] ?? ''), ENT_QUOTES, 'UTF-8');
+
+    $opt = block_schoolid($opt7);
 
     //"直式或橫式"預設值
-    $checked_4_0 = ('0' == $options[4]) ? 'checked' : '';
-    $checked_4_1 = ('1' == $options[4]) ? 'checked' : '';
+    $checked_4_0 = ('0' === $opt4) ? 'checked' : '';
+    $checked_4_1 = ('1' === $opt4) ? 'checked' : '';
     //"是否顯示供應商？"預設值
-    $checked_10_0 = ('0' == $options[10]) ? 'checked' : '';
-    $checked_10_1 = ('0' != $options[10]) ? 'checked' : '';
+    $checked_10_0 = ('0' === $opt10) ? 'checked' : '';
+    $checked_10_1 = ('0' !== $opt10) ? 'checked' : '';
 
     $form = "
     <style>
@@ -215,83 +236,89 @@ function tad_lunch3_today_edit($options)
     {$opt['js']}
     <ol class='my-form'>
         <li class='my-row'>
-            <lable class='my-label'>" . _MB_TAD_LUNCH3_TODAY_OPT0 . "</lable>
+            <label class='my-label' for='tad_lunch3_opt_0'>" . _MB_TAD_LUNCH3_TODAY_OPT0 . "</label>
             <div class='my-content'>
-                <input type='text' class='my-input' name='options[0]' value='{$options[0]}' size=6>
+                <input type='text' id='tad_lunch3_opt_0' class='my-input' name='options[0]' value='{$opt0}' size='6'>
             </div>
         </li>
         <li class='my-row'>
-            <lable class='my-label'>" . _MB_TAD_LUNCH3_TODAY_OPT1 . "</lable>
+            <label class='my-label' for='tad_lunch3_opt_1'>" . _MB_TAD_LUNCH3_TODAY_OPT1 . "</label>
             <div class='my-content'>
-                <input type='text' class='my-input' name='options[1]' value='{$options[1]}' size=6>
+                <input type='text' id='tad_lunch3_opt_1' class='my-input' name='options[1]' value='{$opt1}' size='6'>
             </div>
         </li>
         <li class='my-row'>
-            <lable class='my-label'>" . _MB_TAD_LUNCH3_TODAY_OPT2 . "</lable>
+            <label class='my-label' for='tad_lunch3_opt_2'>" . _MB_TAD_LUNCH3_TODAY_OPT2 . "</label>
             <div class='my-content'>
-                <input type='text' class='my-input' name='options[2]' value='{$options[2]}' size=100>
+                <input type='text' id='tad_lunch3_opt_2' class='my-input' name='options[2]' value='{$opt2}' size='100'>
             </div>
         </li>
         <li class='my-row'>
-            <lable class='my-label'>" . _MB_TAD_LUNCH3_TODAY_OPT3 . "</lable>
+            <label class='my-label' for='tad_lunch3_opt_3'>" . _MB_TAD_LUNCH3_TODAY_OPT3 . "</label>
             <div class='my-content'>
-                <input type='text' class='my-input' name='options[3]' value='{$options[3]}' size=100>
+                <input type='text' id='tad_lunch3_opt_3' class='my-input' name='options[3]' value='{$opt3}' size='100'>
             </div>
         </li>
         <li class='my-row'>
-            <lable class='my-label'>" . _MB_TAD_LUNCH3_TODAY_OPT4 . "</lable>
-            <div class='my-content'>
-                <input type='radio' name='options[4]' value='0' $checked_4_0> " . _MB_TAD_LUNCH3_HORIZONTAL . "
-                <input type='radio' name='options[4]' value='1' $checked_4_1> " . _MB_TAD_LUNCH3_VERTICAL . "
-            </div>
+            <fieldset class='border-0 p-0 m-0 d-contents'>
+                <legend class='my-label fs-6 mb-0'>" . _MB_TAD_LUNCH3_TODAY_OPT4 . "</legend>
+                <div class='my-content'>
+                    <label for='tad_lunch3_opt_4_0' class='me-2'><input type='radio' id='tad_lunch3_opt_4_0' name='options[4]' value='0' $checked_4_0> " . _MB_TAD_LUNCH3_HORIZONTAL . "</label>
+                    <label for='tad_lunch3_opt_4_1'><input type='radio' id='tad_lunch3_opt_4_1' name='options[4]' value='1' $checked_4_1> " . _MB_TAD_LUNCH3_VERTICAL . "</label>
+                </div>
+            </fieldset>
         </li>
         <li class='my-row'>
-            <lable class='my-label'>" . _MB_TAD_LUNCH3_TODAY_OPT5 . "</lable>
+            <label class='my-label' for='tad_lunch3_opt_5'>" . _MB_TAD_LUNCH3_TODAY_OPT5 . "</label>
             <div class='my-content'>
                 <div class='input-group'>
-                    <input type='text' class='my-input color-picker' data-hex='true' name='options[5]' value='{$options[5]}' size=8>
+                    <input type='text' id='tad_lunch3_opt_5' class='my-input color-picker' data-hex='true' name='options[5]' value='{$opt5}' size='8'>
                 </div>
             </div>
         </li>
         <li class='my-row'>
-            <lable class='my-label'>" . _MB_TAD_LUNCH3_TODAY_OPT6 . "</lable>
+            <label class='my-label' for='tad_lunch3_opt_6'>" . _MB_TAD_LUNCH3_TODAY_OPT6 . "</label>
             <div class='my-content'>
                 <div class='input-group'>
-                    <input type='text' class='my-input color-picker' data-hex='true' name='options[6]' value='{$options[6]}' size=8>
+                    <input type='text' id='tad_lunch3_opt_6' class='my-input color-picker' data-hex='true' name='options[6]' value='{$opt6}' size='8'>
                 </div>
             </div>
         </li>
         <li class='my-row'>
-            <lable class='my-label'>" . _MB_TAD_LUNCH3_TODAY_OPT7 . "</lable>
+            <fieldset class='border-0 p-0 m-0 d-contents'>
+                <legend class='my-label fs-6 mb-0'>" . _MB_TAD_LUNCH3_TODAY_OPT7 . "</legend>
+                <div class='my-content'>
+                    {$opt['form']}
+                    <input type='hidden' name='options[7]' id='bb' value='{$opt7h}'>
+                    <span class='my-help'><a href='" . XOOPS_URL . "/modules/system/admin.php?fct=preferences&amp;op=showmod&amp;mod={$opt['mid']}'>" . _MB_TAD_LUNCH3_TODAY_OPT7_TXT . "</a></span>
+                </div>
+            </fieldset>
+        </li>
+        <li class='my-row'>
+            <label class='my-label' for='tad_lunch3_opt_8'>" . _MB_TAD_LUNCH3_TODAY_OPT8 . "</label>
             <div class='my-content'>
-                {$opt['form']}
-                <input type='hidden' name='options[7]' id='bb' value='{$options[7]}'>
-                <span class='my-help'><a href='" . XOOPS_URL . "/modules/system/admin.php?fct=preferences&op=showmod&mod={$opt['mid']}'>" . _MB_TAD_LUNCH3_TODAY_OPT7_TXT . "</a></span>
+                <input type='text' id='tad_lunch3_opt_8' class='my-input' name='options[8]' value='{$opt8}'>
             </div>
         </li>
         <li class='my-row'>
-            <lable class='my-label'>" . _MB_TAD_LUNCH3_TODAY_OPT8 . "</lable>
+            <label class='my-label' for='tad_lunch3_opt_9'>" . _MB_TAD_LUNCH3_TODAY_OPT9 . "</label>
             <div class='my-content'>
-                <input type='text' class='my-input' name='options[8]' value='{$options[8]}'>
+                <input type='text' id='tad_lunch3_opt_9' class='my-input' name='options[9]' value='{$opt9}' size='100'>
             </div>
         </li>
         <li class='my-row'>
-            <lable class='my-label'>" . _MB_TAD_LUNCH3_TODAY_OPT9 . "</lable>
-            <div class='my-content'>
-                <input type='text' class='my-input' name='options[9]' value='{$options[9]}' size=100>
-            </div>
+            <fieldset class='border-0 p-0 m-0 d-contents'>
+                <legend class='my-label fs-6 mb-0'>" . _MB_TAD_LUNCH3_TODAY_OPT10 . "</legend>
+                <div class='my-content'>
+                    <label for='tad_lunch3_opt_10_0' class='me-2'><input type='radio' id='tad_lunch3_opt_10_0' name='options[10]' value='0' $checked_10_0> " . _NO . "</label>
+                    <label for='tad_lunch3_opt_10_1'><input type='radio' id='tad_lunch3_opt_10_1' name='options[10]' value='1' $checked_10_1> " . _YES . "</label>
+                </div>
+            </fieldset>
         </li>
         <li class='my-row'>
-            <lable class='my-label'>" . _MB_TAD_LUNCH3_TODAY_OPT10 . "</lable>
+            <label class='my-label' for='tad_lunch3_opt_11'>" . _MB_TAD_LUNCH3_TODAY_OPT11 . "</label>
             <div class='my-content'>
-                <input type='radio' name='options[10]' value='0' $checked_10_0> " . _NO . "
-                <input type='radio' name='options[10]' value='1' $checked_10_1> " . _YES . "
-            </div>
-        </li>
-        <li class='my-row'>
-            <lable class='my-label'>" . _MB_TAD_LUNCH3_TODAY_OPT11 . "</lable>
-            <div class='my-content'>
-                <input type='text' class='my-input' name='options[11]' value='{$options[11]}' size=100>
+                <input type='text' id='tad_lunch3_opt_11' class='my-input' name='options[11]' value='{$opt11}' size='100'>
             </div>
         </li>
     </ol>";
@@ -304,33 +331,40 @@ if (!function_exists('block_schoolid')) {
     function block_schoolid($selected = '')
     {
         $TadLunch3ModuleConfig = Utility::getXoopsModuleConfig('tad_lunch3');
-        $SchoolIdArr = explode(';', $TadLunch3ModuleConfig['SchoolId']);
-
+        $schoolIdCfg           = (string) ($TadLunch3ModuleConfig['SchoolId'] ?? '');
+        $SchoolIdArr           = array_values(array_filter(array_map('trim', explode(';', $schoolIdCfg)), static fn($v) => '' !== $v));
+        $sc                    = [];
         if (!empty($selected)) {
-            $sc = explode(',', $selected);
+            $sc = array_map('trim', explode(',', (string) $selected));
         }
+
+        $moduleHandler = xoops_getHandler('module');
+        $modObj        = $moduleHandler ? $moduleHandler->getByDirname('tad_lunch3') : null;
+        $mid           = $modObj ? (int) $modObj->getVar('mid') : 0;
 
         $js = '<script>
             function bbv(){
-                i=0;
-                var arr = new Array();';
+                var arr = [];
+                var boxes = document.querySelectorAll("input.bbv");
+                for (var i = 0; i < boxes.length; i++) {
+                    if (boxes[i].checked) {
+                        arr.push(boxes[i].value);
+                    }
+                }
+                document.getElementById("bb").value = arr.join(",");
+            }
+            </script>';
         $option = '';
-        foreach ($SchoolIdArr as $schoolid) {
-            $js .= "if(document.getElementById('c{$schoolid}').checked){
-                    arr[i] = document.getElementById('c{$schoolid}').value;
-                    i++;
-                    }";
-            $ckecked = (in_array($schoolid, $sc)) ? 'checked' : '';
-            $option .= "<span style='white-space:nowrap;'><input type='checkbox' id='c{$schoolid}' value='{$schoolid}' class='bbv' onChange=bbv() $ckecked><label for='c{$schoolid}'>$schoolid</label></span> ";
+        foreach ($SchoolIdArr as $idx => $schoolid) {
+            $safeVal = htmlspecialchars($schoolid, ENT_QUOTES, 'UTF-8');
+            $elemId  = 'c_school_' . $idx;
+            $checked = in_array($schoolid, $sc, true) ? 'checked' : '';
+            $option .= "<span style='white-space:nowrap;'><input type='checkbox' id='{$elemId}' value='{$safeVal}' class='bbv' onchange='bbv()' {$checked}><label for='{$elemId}'>{$safeVal}</label></span> ";
         }
 
-        $js .= "document.getElementById('bb').value=arr.join(',');
-                }
-                </script>";
-
-        $main['js'] = $js;
+        $main['js']   = $js;
         $main['form'] = $option;
-        $main['mid'] = $mid;
+        $main['mid']  = $mid;
 
         return $main;
     }

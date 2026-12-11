@@ -1,43 +1,36 @@
-<{foreach from=$lunch key=SchoolId item=s}>
-    <h3>
-        <img src="images/groceries.png" alt="<{$s.SchoolName}><{$smarty.const._MD_TAD_LUNCH3_LUNCH}><{$smarty.const._MD_TAD_LUNCH3_INFO}>">
-        <{$s.SchoolName}>
-        <form action="index.php" method="get" style="display: inline-block;">
-            <input type="text" name="period" value="<{$period|default:''}>" onClick="WdatePicker({onpicking:function(dp){window.location.href='index.php?period=' + dp.cal.getNewDateStr();},dateFmt:'yyyy-MM-dd', startDate:'%y-%M-%d'})"  style="width: 180px;border:none; color:rgb(39, 106, 145);text-align:center; cursor: pointer;" title="Please select a date">
-        </form>
-        <{if $s.meal.1.MenuTypeName}>
-            <{$smarty.const._MD_TAD_LUNCH3_MEAL}>
-        <{else}>
-            <{$smarty.const._MD_TAD_LUNCH3_LUNCH}>
-        <{/if}>
-        <{$smarty.const._MD_TAD_LUNCH3_INFO}>
-    </h3>
-
-    <{if $s.lunch_error|default:false}>
-        <div class="alert alert-danger">
-            <{$s.lunch_error}>
+<{foreach from=$lunch|default:array() key=SchoolId item=s}>
+    <section class="mb-4" aria-labelledby="lunch_heading_<{$SchoolId|escape}>">
+        <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+            <h2 id="lunch_heading_<{$SchoolId|escape}>" class="h3 mb-0 d-flex align-items-center gap-2">
+                <img src="images/groceries.png" alt="">
+                <span>
+                    <{$s.SchoolName|default:''|escape}>
+                    <{$period|default:''|escape}>
+                    <{if $s.meal.1.MenuTypeName|default:false}>
+                        <{$smarty.const._MD_TAD_LUNCH3_MEAL}>
+                    <{else}>
+                        <{$smarty.const._MD_TAD_LUNCH3_LUNCH}>
+                    <{/if}>
+                    <{$smarty.const._MD_TAD_LUNCH3_INFO}>
+                </span>
+            </h2>
+            <form action="index.php" method="get" class="d-inline-flex align-items-center gap-2">
+                <label for="lunch_period_<{$SchoolId|escape}>" class="visually-hidden"><{$smarty.const._MD_TAD_LUNCH3_SELECT_DATE}></label>
+                <input type="text" id="lunch_period_<{$SchoolId|escape}>" name="period" value="<{$period|default:''|escape}>" class="form-control tad-lunch3-date-input" onclick="WdatePicker({onpicking:function(dp){window.location.href='index.php?period=' + encodeURIComponent(dp.cal.getNewDateStr());},dateFmt:'yyyy-MM-dd', startDate:'%y-%M-%d'})" aria-label="<{$smarty.const._MD_TAD_LUNCH3_SELECT_DATE}>">
+                <button type="submit" class="btn tad-lunch3-btn"><{$smarty.const._MD_TAD_LUNCH3_QUERY}></button>
+            </form>
         </div>
-    <{elseif $s.meal}>
-        <{if $s.meal.0.MenuTypeName!=_MD_TAD_LUNCH3_LUNCH}>
-            <div id="lunch3Tab">
-                <ul class="resp-tabs-list vert">
-                    <{foreach from=$s.meal item=m}>
-                        <li><{$m.MenuTypeName}></li>
-                    <{/foreach}>
-                </ul>
 
-                <div class="resp-tabs-container vert">
-                    <{foreach from=$s.meal item=m}>
-                        <{include file="$xoops_rootpath/modules/tad_lunch3/templates/sub_tad_lunch3_dish.tpl"}>
-                    <{/foreach}>
-                </div>
+        <{if $s.lunch_error|default:false}>
+            <div class="alert alert-danger" role="status">
+                <{$s.lunch_error|escape}>
             </div>
-        <{else}>
-            <{if $s.meal.1.KitchenName}>
-                <div id="kitchenTab">
+        <{elseif $s.meal|default:false}>
+            <{if $s.meal.0.MenuTypeName|default:'' != $smarty.const._MD_TAD_LUNCH3_LUNCH}>
+                <div id="lunch3Tab_<{$SchoolId|escape}>">
                     <ul class="resp-tabs-list vert">
                         <{foreach from=$s.meal item=m}>
-                            <li><{$m.KitchenName}></li>
+                            <li><{$m.MenuTypeName|default:''|escape}></li>
                         <{/foreach}>
                     </ul>
 
@@ -48,18 +41,50 @@
                     </div>
                 </div>
             <{else}>
-                <{foreach from=$s.meal item=m}>
-                    <h4><{if $m.KitchenName!=$s.SchoolName}><{$smarty.const._MD_TAD_LUNCH3_KITCHEN}><{$m.KitchenName}><{/if}></h4>
-                    <{include file="$xoops_rootpath/modules/tad_lunch3/templates/sub_tad_lunch3_dish.tpl"}>
-                <{/foreach}>
+                <{if $s.meal.1.KitchenName|default:false}>
+                    <div id="kitchenTab_<{$SchoolId|escape}>">
+                        <ul class="resp-tabs-list vert">
+                            <{foreach from=$s.meal item=m}>
+                                <li><{$m.KitchenName|default:''|escape}></li>
+                            <{/foreach}>
+                        </ul>
+
+                        <div class="resp-tabs-container vert">
+                            <{foreach from=$s.meal item=m}>
+                                <{include file="$xoops_rootpath/modules/tad_lunch3/templates/sub_tad_lunch3_dish.tpl"}>
+                            <{/foreach}>
+                        </div>
+                    </div>
+                <{else}>
+                    <{foreach from=$s.meal item=m}>
+                        <{if $m.KitchenName|default:'' != '' && $m.KitchenName|default:'' != $s.SchoolName|default:''}>
+                            <h3 class="h4"><{$smarty.const._MD_TAD_LUNCH3_KITCHEN}><{$m.KitchenName|escape}></h3>
+                        <{/if}>
+                        <{include file="$xoops_rootpath/modules/tad_lunch3/templates/sub_tad_lunch3_dish.tpl"}>
+                    <{/foreach}>
+                <{/if}>
             <{/if}>
         <{/if}>
-    <{/if}>
-    <p><a href="https://fatraceschool.k12ea.gov.tw/frontend/search.html?school=<{$SchoolId|default:''}>&period=<{$period|default:''}>" target="_blank"><{$smarty.const._MD_TAD_LUNCH3_MORE_INFO}></a></p>
+        <p class="mt-3">
+            <a href="https://fatraceschool.k12ea.gov.tw/frontend/search.html?school=<{$SchoolId|default:''|escape:'url'}>&amp;period=<{$period|default:''|escape:'url'}>" target="_blank" rel="noopener noreferrer">
+                <{$smarty.const._MD_TAD_LUNCH3_MORE_INFO}>
+                <{if $s.SchoolName|default:false}><span class="visually-hidden">（<{$s.SchoolName|escape}>）</span><{/if}>
+                <span class="visually-hidden"><{$smarty.const._MD_TAD_LUNCH3_NEW_WINDOW}></span>
+            </a>
+        </p>
 
-    <a href="<{$xoops_url}>/modules/tad_lunch3/index.php?op=re_get&SchoolId=<{$SchoolId|default:''}>&period=<{$period|default:''}>" class="btn btn-lg btn-info"><{$smarty.const._MD_TAD_LUNCH3_RE_GET}></a>
+        <form action="<{$xoops_url}>/modules/tad_lunch3/index.php" method="post" class="d-inline-block">
+            <input type="hidden" name="op" value="re_get">
+            <input type="hidden" name="SchoolId" value="<{$SchoolId|default:''|escape}>">
+            <input type="hidden" name="period" value="<{$period|default:''|escape}>">
+            <{$xoops_token|default:''}>
+            <button type="submit" class="btn btn-lg tad-lunch3-btn" aria-label="<{$smarty.const._MD_TAD_LUNCH3_RE_GET}><{if $s.SchoolName|default:false}>（<{$s.SchoolName|escape}>）<{/if}>">
+                <{$smarty.const._MD_TAD_LUNCH3_RE_GET}>
+            </button>
+        </form>
+    </section>
 <{/foreach}>
 
 <{if $lunch_note|default:false}>
-    <div><code><{$lunch_note|default:''}></code></div>
+    <div class="tad-lunch3-note" role="note"><{$lunch_note|default:''|escape}></div>
 <{/if}>

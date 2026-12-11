@@ -41,3 +41,4 @@ define('_MB_TAD_LUNCH3_HORIZONTAL', 'Horizontal');
 define('_MB_TAD_LUNCH3_VERTICAL', 'Vertical');
 define('_MB_TAD_LUNCH3_NO_RESPONSE', 'No response information available:');
 define('_MB_TAD_LUNCH3_UNABLE_TO_PARSE', 'Unable to parse response data:');
+define('_MB_TAD_LUNCH3_NEW_WINDOW', ' (opens in new window)');

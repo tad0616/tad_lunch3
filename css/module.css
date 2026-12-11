@@ -4,3 +4,43 @@
     width: 80%;
     display: inline-block;
 }
+
+.tad-lunch3-date-input {
+    width: 150px;
+    color: #1a4b68;
+    background-color: #ffffff;
+    border: 1px solid #495057;
+    text-align: center;
+    cursor: pointer;
+    min-height: 44px;
+}
+
+.tad-lunch3-btn {
+    background-color: #0d47a1;
+    border-color: #0d47a1;
+    color: #ffffff;
+    min-height: 44px;
+    min-width: 44px;
+}
+
+.tad-lunch3-btn:hover,
+.tad-lunch3-btn:focus {
+    background-color: #082f6e;
+    border-color: #082f6e;
+    color: #ffffff;
+}
+
+.tad-lunch3-btn:focus-visible,
+.tad-lunch3-date-input:focus-visible {
+    outline: 3px solid #082f6e;
+    outline-offset: 2px;
+}
+
+.tad-lunch3-note {
+    background-color: #f8f9fa;
+    color: #212529;
+    border-left: 4px solid #1a4b68;
+    padding: 0.75rem 1rem;
+    margin-top: 1rem;
+    line-height: 1.6;
+}

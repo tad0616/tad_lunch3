@@ -1,4 +1,5 @@
 <?php
+defined('XOOPS_ROOT_PATH') || exit('Restricted access');
 use XoopsModules\Tad_lunch3\Update;
 if (!class_exists('XoopsModules\Tad_lunch3\Update')) {
     include dirname(__DIR__) . '/preloads/autoloader.php';
