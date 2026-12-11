@@ -106,6 +106,18 @@
     box-shadow: 0 6px 14px rgba(15, 63, 34, 0.18);
 }
 
+.mod-tad-lunch3 .lunch-dish-lightbox {
+    display: block;
+    text-decoration: none;
+    cursor: zoom-in;
+    flex-shrink: 0;
+}
+
+.mod-tad-lunch3 .lunch-dish-lightbox:focus-visible {
+    outline: 3px solid #ffffff;
+    outline-offset: -3px;
+}
+
 .mod-tad-lunch3 .lunch-dish-img {
     display: block;
     inline-size: 100%;

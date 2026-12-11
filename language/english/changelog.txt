@@ -5,6 +5,8 @@ Tad lunch3 3.2 (Released on 2026-12-11)
 3. Fixed supplier display condition in the block, broken preferences link in block edit form, and duplicate tab IDs for multiple schools
 4. Improved accessibility (form label association, keyboard-accessible search button, new-window hints, and WCAG AAA high-contrast colors)
 5. Upgraded database table to support InnoDB and utf8mb4
+6. Redesigned frontend, block, and admin guide layouts
+7. Added tadtools GLightbox image viewer when clicking lunch dish photos
 
 Tad lunch3 3.1 (Released on June 24, 2026)
 ====================================

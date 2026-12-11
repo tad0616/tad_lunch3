@@ -1,5 +1,6 @@
 <?php
 use XoopsModules\Tadtools\EasyResponsiveTabs;
+use XoopsModules\Tadtools\GLightbox;
 use XoopsModules\Tadtools\MColorPicker;
 use XoopsModules\Tadtools\TadDataCenter;
 use XoopsModules\Tadtools\Utility;
@@ -104,6 +105,12 @@ function tad_lunch3_today($options)
         $cssPath = dirname(__DIR__) . '/css/module.css';
         $cssVer  = file_exists($cssPath) ? filemtime($cssPath) : 1;
         $GLOBALS['xoTheme']->addStylesheet("modules/tad_lunch3/css/module.css?v={$cssVer}");
+    }
+
+    if (class_exists(GLightbox::class)) {
+        $glightbox = new GLightbox('.lunch-dish-lightbox');
+        $glightbox->set_type('image');
+        $glightbox->render(false);
     }
 
     return $block;

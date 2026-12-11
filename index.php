@@ -1,6 +1,7 @@
 <?php
 use Xmf\Request;
 use XoopsModules\Tadtools\EasyResponsiveTabs;
+use XoopsModules\Tadtools\GLightbox;
 use XoopsModules\Tadtools\TadDataCenter;
 use XoopsModules\Tadtools\Utility;
 use XoopsModules\Tad_lunch3\Tools;
@@ -41,6 +42,11 @@ switch ($op) {
 $xoopsTpl->assign('toolbar', Utility::toolbar_bootstrap($interface_menu, false, $interface_icon));
 $xoopsTpl->assign('now_op', $op);
 $xoopsTpl->assign('xoops_token', $GLOBALS['xoopsSecurity']->getTokenHTML());
+if (class_exists(GLightbox::class)) {
+    $glightbox = new GLightbox('.lunch-dish-lightbox');
+    $glightbox->set_type('image');
+    $glightbox->render(false);
+}
 $cssPath = __DIR__ . '/css/module.css';
 $cssVer  = file_exists($cssPath) ? filemtime($cssPath) : 1;
 $xoTheme->addStylesheet("modules/tad_lunch3/css/module.css?v={$cssVer}");
