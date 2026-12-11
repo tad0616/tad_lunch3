@@ -21,7 +21,7 @@ global $xoopsConfig;
 
 //---模組基本資訊---//
 $modversion['name']        = _MI_TADLUNCH3_NAME;
-$modversion['version']     = (isset($_SESSION['xoops_version']) && $_SESSION['xoops_version'] >= 20511) ? '3.1.0-Stable' : '3.1';
+$modversion['version']     = (isset($_SESSION['xoops_version']) && $_SESSION['xoops_version'] >= 20511) ? '3.2.0-Stable' : '3.2';
 $modversion['description'] = _MI_TADLUNCH3_DESC;
 $modversion['author']      = _MI_TADLUNCH3_AUTHOR;
 $modversion['credits']     = _MI_TADLUNCH3_CREDITS;
@@ -31,7 +31,8 @@ $modversion['image']       = 'images/logo.png';
 $modversion['dirname']     = basename(__DIR__);
 
 //---模組狀態資訊---//
-$modversion['release_date']        = '2026-06-24';
+// release: 2026-12-11 v3.2
+$modversion['release_date']        = '2026-12-11';
 $modversion['module_website_url']  = 'https://tad0616.net';
 $modversion['module_website_name'] = _MI_TADLUNCH3_AUTHOR_WEB;
 $modversion['module_status']       = 'release';

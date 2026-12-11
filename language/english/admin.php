@@ -11,3 +11,6 @@ define('_MA_TAD_LUNCH3_STEP4', 'Copy numbers, <a href="' . XOOPS_URL . '/modules
 define('_MA_TAD_LUNCH3_STEP5', 'Finally, <a href="' . XOOPS_URL . '/modules/system/admin.php?fct=blocksadmin&amp;op=list&amp;filter=1&amp;selgen=' . $tadLunch3Mid . '" target="_blank" rel="noopener noreferrer">remember the block management, start the lunch information block (opens in new window)</a>');
 define('_MA_TAD_LUNCH3_STEP2_IMG_ALT', 'Example screenshot of searching school keyword on the platform homepage');
 define('_MA_TAD_LUNCH3_STEP3_IMG_ALT', 'Example screenshot showing the school ID in the URL bar');
+define('_MA_TAD_LUNCH3_STEP_SUBTITLE', 'Follow the steps below to obtain your school ID and enable the Today\'s Lunch block.');
+define('_MA_TAD_LUNCH3_BTN_PREF', 'Module Preferences');
+define('_MA_TAD_LUNCH3_BTN_BLOCKS', 'Block Management');

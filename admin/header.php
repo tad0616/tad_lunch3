@@ -31,5 +31,7 @@ xoops_cp_header();
 $xoTheme->addStylesheet('modules/tadtools/css/iconize.css');
 $bootstrap = $_SESSION['bootstrap'] ?? 5;
 $xoTheme->addStylesheet(XOOPS_URL . "/modules/tadtools/css/xoops_adm{$bootstrap}.css");
-$xoTheme->addStylesheet('modules/' . $xoopsModule->getVar('dirname') . '/css/module.css');
+$modCssPath = dirname(__DIR__) . '/css/module.css';
+$modCssVer  = file_exists($modCssPath) ? filemtime($modCssPath) : 1;
+$xoTheme->addStylesheet('modules/' . $xoopsModule->getVar('dirname') . "/css/module.css?v={$modCssVer}");
 $xoTheme->addStylesheet('modules/' . $xoopsModule->getVar('dirname') . '/css/admin.css');

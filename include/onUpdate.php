@@ -16,6 +16,10 @@ function xoops_module_update_tad_lunch3($module, $old_version)
     if (Update::chk_dc_sort()) {
         Update::go_dc_sort();
     }
+    // 資料表升級為 InnoDB + utf8mb4
+    if (Update::chk_table_engine()) {
+        Update::go_update_table_engine();
+    }
 
     return true;
 }

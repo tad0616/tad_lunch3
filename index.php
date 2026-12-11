@@ -41,7 +41,9 @@ switch ($op) {
 $xoopsTpl->assign('toolbar', Utility::toolbar_bootstrap($interface_menu, false, $interface_icon));
 $xoopsTpl->assign('now_op', $op);
 $xoopsTpl->assign('xoops_token', $GLOBALS['xoopsSecurity']->getTokenHTML());
-$xoTheme->addStylesheet('modules/tad_lunch3/css/module.css');
+$cssPath = __DIR__ . '/css/module.css';
+$cssVer  = file_exists($cssPath) ? filemtime($cssPath) : 1;
+$xoTheme->addStylesheet("modules/tad_lunch3/css/module.css?v={$cssVer}");
 require_once XOOPS_ROOT_PATH . '/footer.php';
 /*-----------功能函數區--------------*/
 

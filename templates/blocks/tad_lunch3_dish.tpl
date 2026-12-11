@@ -1,22 +1,33 @@
-<div>
-    <{foreach from=$m.dish|default:array() item=d}>
-        <{if $d.DishType|default:false}>
-            <div style="<{if $block.options.4|default:'0' != 1}>width:<{$block.options.0|default:'150px'|escape}>;display: inline-block;vertical-align:top;<{else}>width:100%;<{/if}> margin:2px; background-color: <{if $d.DishType == $smarty.const._MB_TAD_LUNCH3_MAINDISH}><{$block.options.5|default:'#7a4a00'|escape}><{else}><{$block.options.6|default:'#005a52'|escape}><{/if}>;">
-                <img src="https://fatraceschool.k12ea.gov.tw/dish/pic/<{$d.DishId|default:''|escape:'url'}>" style="width:<{$block.options.0|default:'150px'|escape}>;height:<{$block.options.1|default:'150px'|escape}>;" alt="<{$d.DishName|default:''|escape}>">
-                <{if $block.options.4|default:'0' != 1}>
-                    <div style="color:#ffffff;padding:2px;text-align:center;<{$block.options.2|default:''|escape}>"><{$d.DishType|escape}></div>
-                    <div style="color:#ffffff;padding:2px;text-align:center;<{$block.options.3|default:''|escape}>"><{$d.DishName|default:''|escape}></div>
-                <{else}>
-                <div style="display: inline-block;">
-                    <div style="color:#ffffff;padding:2px;<{$block.options.2|default:''|escape}>"><{$d.DishType|escape}></div>
-                    <div style="color:#ffffff;padding:2px;<{$block.options.3|default:''|escape}>"><{$d.DishName|default:''|escape}></div>
-                </div>
+<{if $m.dish|default:false}>
+    <{if $block.options.4|default:'0' != 1}>
+        <div class="lunch-dish-grid" style="grid-template-columns: repeat(auto-fill, minmax(<{$block.options.0|default:'150px'|escape}>, 1fr));">
+            <{foreach from=$m.dish item=d}>
+                <{if $d.DishType|default:false}>
+                    <article class="lunch-dish-card<{if $d.DishType == $smarty.const._MB_TAD_LUNCH3_MAINDISH}> is-main-dish<{/if}>" style="--dish-bg: <{if $d.DishType == $smarty.const._MB_TAD_LUNCH3_MAINDISH}><{$block.options.5|default:'#7a4a00'|escape}><{else}><{$block.options.6|default:'#0f5257'|escape}><{/if}>;">
+                        <img src="https://fatraceschool.k12ea.gov.tw/dish/pic/<{$d.DishId|default:''|escape:'url'}>" class="lunch-dish-img" style="height:<{$block.options.1|default:'150px'|escape}>;" alt="<{$d.DishName|default:''|escape}>" loading="lazy">
+                        <div class="lunch-dish-type" style="<{$block.options.2|default:''|escape}>"><{$d.DishType|escape}></div>
+                        <p class="lunch-dish-name" style="<{$block.options.3|default:''|escape}>"><{$d.DishName|default:''|escape}></p>
+                    </article>
                 <{/if}>
-            </div>
-        <{/if}>
-    <{foreachelse}>
-        <div class="alert alert-danger" role="status">
-            <p class="h5 mb-0"><{$smarty.const._MB_TAD_LUNCH3_NO_LUNCH}></p>
+            <{/foreach}>
         </div>
-    <{/foreach}>
-</div>
+    <{else}>
+        <div class="lunch-dish-stack">
+            <{foreach from=$m.dish item=d}>
+                <{if $d.DishType|default:false}>
+                    <article class="lunch-dish-card-vertical" style="--dish-bg: <{if $d.DishType == $smarty.const._MB_TAD_LUNCH3_MAINDISH}><{$block.options.5|default:'#7a4a00'|escape}><{else}><{$block.options.6|default:'#0f5257'|escape}><{/if}>;">
+                        <img src="https://fatraceschool.k12ea.gov.tw/dish/pic/<{$d.DishId|default:''|escape:'url'}>" class="lunch-dish-img-fixed" style="width:<{$block.options.0|default:'150px'|escape}>;height:<{$block.options.1|default:'150px'|escape}>;" alt="<{$d.DishName|default:''|escape}>" loading="lazy">
+                        <div class="lunch-dish-meta">
+                            <div style="color:#ffffff;<{$block.options.2|default:''|escape}>"><{$d.DishType|escape}></div>
+                            <p class="mb-0 fw-bold" style="color:#ffffff;<{$block.options.3|default:''|escape}>"><{$d.DishName|default:''|escape}></p>
+                        </div>
+                    </article>
+                <{/if}>
+            <{/foreach}>
+        </div>
+    <{/if}>
+<{else}>
+    <div class="alert alert-danger" role="status">
+        <p class="h5 mb-0"><{$smarty.const._MB_TAD_LUNCH3_NO_LUNCH}></p>
+    </div>
+<{/if}>

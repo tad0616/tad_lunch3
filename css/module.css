@@ -1,46 +1,412 @@
-
-
 .color-picker {
     width: 80%;
     display: inline-block;
 }
 
-.tad-lunch3-date-input {
-    width: 150px;
-    color: #1a4b68;
+/* =========================================================
+   前台與區塊：campus-fresh 風格 + 松柏墨綠 AAA 高對比配色
+   ========================================================= */
+.mod-tad-lunch3 {
+    --mod-primary: #14532d;
+    --mod-primary-hover: #0f3f22;
+    --mod-panel-bg: #f6f9f6;
+    --mod-muted: #46534a;
+    --mod-border: #d5e2d8;
+    --mod-maindish-bg: #7a4a00;
+    --mod-otherdish-bg: #0f5257;
+    --mod-radius: 0.75rem;
+    --mod-radius-sm: 0.5rem;
+}
+
+.mod-tad-lunch3 .lunch-school-section {
+    margin-block-end: 2rem;
+}
+
+.mod-tad-lunch3 .lunch-header-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: safe center;
+    justify-content: space-between;
+    gap: 0.75rem 1.25rem;
+    background-color: var(--mod-panel-bg);
+    border-radius: var(--mod-radius);
+    padding: 1rem 1.25rem;
+    margin-block-end: 1.25rem;
+}
+
+.mod-tad-lunch3 .lunch-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    margin: 0;
+    color: var(--mod-primary);
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+.mod-tad-lunch3 .lunch-title-icon {
+    display: block;
+    inline-size: 2rem;
+    block-size: 2rem;
+    flex-shrink: 0;
+}
+
+.mod-tad-lunch3 .lunch-date-form {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: safe center;
+    gap: 0.5rem;
+}
+
+.mod-tad-lunch3 .tad-lunch3-date-input {
+    inline-size: 155px;
+    min-block-size: 44px;
+    color: var(--mod-primary);
     background-color: #ffffff;
-    border: 1px solid #495057;
+    border: 1px solid #6c757d;
+    border-radius: var(--mod-radius-sm);
+    font-weight: 600;
     text-align: center;
     cursor: pointer;
-    min-height: 44px;
 }
 
-.tad-lunch3-btn {
-    background-color: #0d47a1;
-    border-color: #0d47a1;
+.mod-tad-lunch3 .lunch-kitchen-heading {
+    margin-block: 0.75rem 0.75rem;
+    color: var(--mod-muted);
+    font-weight: 600;
+    font-size: 1rem;
+}
+
+/* 菜色卡片網格（CSS Grid + Subgrid 對齊） */
+.mod-tad-lunch3 .lunch-dish-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
+    gap: 0.875rem;
+    margin-block: 0.75rem 1rem;
+}
+
+.mod-tad-lunch3 .lunch-dish-card {
+    grid-row: span 3;
+    display: grid;
+    grid-template-rows: auto auto 1fr;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+    border-radius: var(--mod-radius);
+    overflow: clip;
+    background-color: var(--dish-bg, var(--mod-otherdish-bg));
     color: #ffffff;
-    min-height: 44px;
-    min-width: 44px;
+    box-shadow: 0 2px 6px rgba(15, 63, 34, 0.12);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
 }
 
-.tad-lunch3-btn:hover,
-.tad-lunch3-btn:focus {
-    background-color: #082f6e;
-    border-color: #082f6e;
+.mod-tad-lunch3 .lunch-dish-card.is-main-dish {
+    background-color: var(--dish-bg, var(--mod-maindish-bg));
+}
+
+.mod-tad-lunch3 .lunch-dish-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(15, 63, 34, 0.18);
+}
+
+.mod-tad-lunch3 .lunch-dish-img {
+    display: block;
+    inline-size: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    background-color: #eef3ef;
+}
+
+.mod-tad-lunch3 .lunch-dish-type {
+    padding: 0.5rem 0.625rem 0.125rem;
+    text-align: center;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: #ffffff;
+    opacity: 0.95;
+}
+
+.mod-tad-lunch3 .lunch-dish-name {
+    margin: 0;
+    padding: 0.125rem 0.625rem 0.625rem;
+    text-align: center;
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.35;
     color: #ffffff;
 }
 
-.tad-lunch3-btn:focus-visible,
-.tad-lunch3-date-input:focus-visible {
-    outline: 3px solid #082f6e;
+/* 區塊直式卡片模式 */
+.mod-tad-lunch3 .lunch-dish-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+    margin-block: 0.5rem 0.75rem;
+}
+
+.mod-tad-lunch3 .lunch-dish-card-vertical {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    border-radius: var(--mod-radius-sm);
+    overflow: clip;
+    background-color: var(--dish-bg, var(--mod-otherdish-bg));
+    color: #ffffff;
+    box-shadow: 0 1px 4px rgba(15, 63, 34, 0.12);
+}
+
+.mod-tad-lunch3 .lunch-dish-card-vertical .lunch-dish-img-fixed {
+    display: block;
+    object-fit: cover;
+    flex-shrink: 0;
+    background-color: #eef3ef;
+}
+
+.mod-tad-lunch3 .lunch-dish-meta {
+    padding: 0.5rem 0.75rem 0.5rem 0;
+    min-inline-size: 0;
+}
+
+/* 動作列與按鈕（44×44 置中、AAA 對比） */
+.mod-tad-lunch3 .lunch-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: safe center;
+    gap: 0.625rem 1rem;
+    margin-block-start: 1rem;
+}
+
+.mod-tad-lunch3 .btn,
+.mod-tad-lunch3-admin .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    min-block-size: 44px;
+    min-inline-size: 44px;
+    line-height: 1.25;
+    border-radius: var(--mod-radius-sm, 0.5rem);
+    font-weight: 600;
+}
+
+.mod-tad-lunch3 .tad-lunch3-btn {
+    background-color: var(--mod-primary);
+    border: 1px solid var(--mod-primary);
+    color: #ffffff !important;
+    padding-inline: 1rem;
+}
+
+.mod-tad-lunch3 .tad-lunch3-btn:hover,
+.mod-tad-lunch3 .tad-lunch3-btn:focus {
+    background-color: var(--mod-primary-hover);
+    border-color: var(--mod-primary-hover);
+    color: #ffffff !important;
+}
+
+.mod-tad-lunch3 .tad-lunch3-btn-outline {
+    background-color: #ffffff;
+    border: 1px solid var(--mod-primary);
+    color: var(--mod-primary) !important;
+    padding-inline: 1rem;
+    text-decoration: none;
+}
+
+.mod-tad-lunch3 .tad-lunch3-btn-outline:hover,
+.mod-tad-lunch3 .tad-lunch3-btn-outline:focus {
+    background-color: var(--mod-panel-bg);
+    border-color: var(--mod-primary-hover);
+    color: var(--mod-primary-hover) !important;
+}
+
+.mod-tad-lunch3 .tad-lunch3-note {
+    background-color: var(--mod-panel-bg);
+    color: #1f2933;
+    border-inline-start: 4px solid var(--mod-primary);
+    border-radius: 0 var(--mod-radius-sm) var(--mod-radius-sm) 0;
+    padding: 0.875rem 1.125rem;
+    margin-block-start: 1rem;
+    line-height: 1.65;
+    font-size: 0.95rem;
+}
+
+.mod-tad-lunch3 .btn:focus-visible,
+.mod-tad-lunch3 .tad-lunch3-date-input:focus-visible,
+.mod-tad-lunch3-admin .btn:focus-visible {
+    outline: 3px solid var(--mod-primary-hover, #08306f);
     outline-offset: 2px;
 }
 
-.tad-lunch3-note {
-    background-color: #f8f9fa;
-    color: #212529;
-    border-left: 4px solid #1a4b68;
-    padding: 0.75rem 1rem;
-    margin-top: 1rem;
-    line-height: 1.6;
+/* 區塊專屬微調 */
+.mod-tad-lunch3.is-block .lunch-block-title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-block: 0 0.625rem;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+.mod-tad-lunch3.is-block .lunch-block-title a {
+    color: var(--mod-primary);
+    text-decoration: none;
+}
+
+.mod-tad-lunch3.is-block .lunch-block-title a:hover,
+.mod-tad-lunch3.is-block .lunch-block-title a:focus {
+    color: var(--mod-primary-hover);
+    text-decoration: underline;
+}
+
+.mod-tad-lunch3.is-block .tad-lunch3-note {
+    margin-block: 0 0.625rem;
+    padding: 0.625rem 0.875rem;
+    font-size: 0.9rem;
+}
+
+/* =========================================================
+   後台：modern-clean 風格 + 青黛深藍 AAA 高對比配色
+   ========================================================= */
+.mod-tad-lunch3-admin {
+    --mod-primary: #0a3d91;
+    --mod-primary-hover: #08306f;
+    --mod-panel-bg: #f8f9fa;
+    --mod-muted: #4d4d4d;
+    --mod-border: #dee2e6;
+    --mod-radius: 0.5rem;
+}
+
+.mod-tad-lunch3-admin .admin-page-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: safe center;
+    justify-content: space-between;
+    gap: 0.75rem 1.25rem;
+    background-color: var(--mod-panel-bg);
+    border-radius: var(--mod-radius);
+    padding: 1.125rem 1.375rem;
+    margin-block-end: 1.5rem;
+}
+
+.mod-tad-lunch3-admin .admin-page-title {
+    margin: 0;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--mod-primary);
+}
+
+.mod-tad-lunch3-admin .admin-page-subtitle {
+    margin: 0.25rem 0 0;
+    color: var(--mod-muted);
+    font-size: 0.95rem;
+}
+
+.mod-tad-lunch3-admin .admin-header-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.mod-tad-lunch3-admin .btn-mod-primary {
+    background-color: var(--mod-primary);
+    border: 1px solid var(--mod-primary);
+    color: #ffffff !important;
+    padding-inline: 1rem;
+    text-decoration: none;
+}
+
+.mod-tad-lunch3-admin .btn-mod-primary:hover,
+.mod-tad-lunch3-admin .btn-mod-primary:focus {
+    background-color: var(--mod-primary-hover);
+    border-color: var(--mod-primary-hover);
+    color: #ffffff !important;
+}
+
+.mod-tad-lunch3-admin .btn-mod-outline {
+    background-color: #ffffff;
+    border: 1px solid var(--mod-primary);
+    color: var(--mod-primary) !important;
+    padding-inline: 1rem;
+    text-decoration: none;
+}
+
+.mod-tad-lunch3-admin .btn-mod-outline:hover,
+.mod-tad-lunch3-admin .btn-mod-outline:focus {
+    background-color: #eef3fb;
+    border-color: var(--mod-primary-hover);
+    color: var(--mod-primary-hover) !important;
+}
+
+.mod-tad-lunch3-admin .admin-step-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+    counter-reset: lunch-step;
+}
+
+.mod-tad-lunch3-admin .admin-step-item {
+    counter-increment: lunch-step;
+    display: grid;
+    grid-template-columns: 2.25rem 1fr;
+    gap: 0.875rem;
+    align-items: start;
+    background-color: var(--mod-panel-bg);
+    border-radius: var(--mod-radius);
+    padding: 1rem 1.25rem;
+}
+
+.mod-tad-lunch3-admin .admin-step-item::before {
+    content: counter(lunch-step);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 2.25rem;
+    block-size: 2.25rem;
+    border-radius: 999px;
+    background-color: var(--mod-primary);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.95rem;
+}
+
+.mod-tad-lunch3-admin .admin-step-body {
+    min-inline-size: 0;
+    font-size: 1.02rem;
+    line-height: 1.65;
+    color: #1f2933;
+}
+
+.mod-tad-lunch3-admin .admin-step-body a {
+    color: var(--mod-primary);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.mod-tad-lunch3-admin .admin-step-body a:hover,
+.mod-tad-lunch3-admin .admin-step-body a:focus {
+    color: var(--mod-primary-hover);
+}
+
+.mod-tad-lunch3-admin .admin-step-media {
+    margin-block: 0.75rem 0;
+}
+
+.mod-tad-lunch3-admin .admin-step-media img {
+    display: block;
+    max-inline-size: 100%;
+    block-size: auto;
+    border-radius: var(--mod-radius);
+    border: 1px solid var(--mod-border);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mod-tad-lunch3 .lunch-dish-card {
+        transition: none;
+    }
+    .mod-tad-lunch3 .lunch-dish-card:hover {
+        transform: none;
+    }
 }

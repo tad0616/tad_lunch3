@@ -9,4 +9,4 @@ CREATE TABLE `tad_lunch3_data_center` (
   `sort` mediumint(9) unsigned COMMENT '顯示順序',
   `update_time` datetime COMMENT '更新時間',
   PRIMARY KEY (`mid`,`col_name`,`col_sn`,`data_name`,`data_sort`)
-) ENGINE=MyISAM DEFAULT CHARSET=utf8;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

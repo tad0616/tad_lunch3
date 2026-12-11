@@ -17,7 +17,9 @@ class Tools
         $file_contents = '';
 
         if (function_exists('curl_init')) {
-            $cookie_file = sys_get_temp_dir() . '/vita_cookie.txt';
+            $cookie_file = defined('XOOPS_VAR_PATH')
+                ? XOOPS_VAR_PATH . '/caches/tad_lunch3_cookie.txt'
+                : sys_get_temp_dir() . '/tad_lunch3_cookie_' . md5(__DIR__) . '.txt';
 
             $ch = curl_init();
 
@@ -28,8 +30,8 @@ class Tools
                 CURLOPT_CONNECTTIMEOUT => $timeout,
                 CURLOPT_TIMEOUT        => $timeout,
 
-                CURLOPT_SSL_VERIFYHOST => false,
-                CURLOPT_SSL_VERIFYPEER => false,
+                CURLOPT_SSL_VERIFYHOST => 2,
+                CURLOPT_SSL_VERIFYPEER => true,
 
                 CURLOPT_USERAGENT      =>
                 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0 Safari/537.36',
@@ -82,8 +84,8 @@ class Tools
                 "Referer: https://fatraceschool.k12ea.gov.tw/\r\n",
             ],
             'ssl'  => [
-                'verify_peer'      => false,
-                'verify_peer_name' => false,
+                'verify_peer'      => true,
+                'verify_peer_name' => true,
             ],
         ]);
 

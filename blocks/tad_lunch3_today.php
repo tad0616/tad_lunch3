@@ -100,6 +100,12 @@ function tad_lunch3_today($options)
     $block['annotated_text'] = (string) ($options[11] ?? '');
     $block['xoops_token']    = isset($GLOBALS['xoopsSecurity']) ? $GLOBALS['xoopsSecurity']->getTokenHTML() : '';
 
+    if (isset($GLOBALS['xoTheme']) && is_object($GLOBALS['xoTheme'])) {
+        $cssPath = dirname(__DIR__) . '/css/module.css';
+        $cssVer  = file_exists($cssPath) ? filemtime($cssPath) : 1;
+        $GLOBALS['xoTheme']->addStylesheet("modules/tad_lunch3/css/module.css?v={$cssVer}");
+    }
+
     return $block;
 }
 

@@ -72,4 +72,34 @@ class Update
 
         return true;
     }
+
+    // 檢查資料表引擎與字元集是否尚未升級為 InnoDB + utf8mb4
+    public static function chk_table_engine()
+    {
+        global $xoopsDB;
+        $table  = $xoopsDB->prefix('tad_lunch3_data_center');
+        $sql    = 'SHOW TABLE STATUS LIKE ' . $xoopsDB->quoteString($table);
+        $result = $xoopsDB->query($sql);
+        if (!$result) {
+            return false;
+        }
+        $row = $xoopsDB->fetchArray($result);
+        if (!is_array($row)) {
+            return false;
+        }
+        $engine    = (string) ($row['Engine'] ?? '');
+        $collation = (string) ($row['Collation'] ?? '');
+
+        return ('InnoDB' !== $engine || 0 !== strpos($collation, 'utf8mb4_'));
+    }
+
+    // 將資料表升級為 InnoDB + utf8mb4
+    public static function go_update_table_engine()
+    {
+        global $xoopsDB;
+        $sql = 'ALTER TABLE ' . $xoopsDB->prefix('tad_lunch3_data_center') . ' ENGINE=InnoDB, CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci';
+        $xoopsDB->queryF($sql) or redirect_header(XOOPS_URL . '/modules/tad_lunch3/admin/index.php', 30, $xoopsDB->error());
+
+        return true;
+    }
 }

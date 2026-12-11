@@ -1,3 +1,11 @@
+Tad lunch3 3.2 (Released on 2026-12-11)
+====================================
+1. Support XOOPS 2.5.11+ and PHP 8.3-8.5 (minimum requirements updated to PHP 8.3 and XOOPS 2.5.11)
+2. Enhanced security: switched data refresh to POST with XOOPS Token verification, enabled SSL certificate verification for external API requests, and added output escaping
+3. Fixed supplier display condition in the block, broken preferences link in block edit form, and duplicate tab IDs for multiple schools
+4. Improved accessibility (form label association, keyboard-accessible search button, new-window hints, and WCAG AAA high-contrast colors)
+5. Upgraded database table to support InnoDB and utf8mb4
+
 Tad lunch3 3.1 (Released on June 24, 2026)
 ====================================
 1. Fixed an issue where data could not be retrieved

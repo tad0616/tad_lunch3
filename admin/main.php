@@ -36,6 +36,7 @@ switch ($op) {
 
 /*-----------秀出結果區--------------*/
 $xoopsTpl->assign('now_op', $now_op);
+$xoopsTpl->assign('tad_lunch3_mid', (isset($xoopsModule) && is_object($xoopsModule)) ? (int) $xoopsModule->mid() : 0);
 require_once __DIR__ . '/footer.php';
 
 /*-----------功能函數區--------------*/
