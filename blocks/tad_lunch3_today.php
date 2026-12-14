@@ -9,6 +9,9 @@ use XoopsModules\Tad_lunch3\Tools;
 if (!class_exists('XoopsModules\Tadtools\TadDataCenter')) {
     require XOOPS_ROOT_PATH . '/modules/tadtools/preloads/autoloader.php';
 }
+if (!class_exists('XoopsModules\Tad_lunch3\Tools')) {
+    require XOOPS_ROOT_PATH . '/modules/tad_lunch3/preloads/autoloader.php';
+}
 
 //區塊主函式 (tad_lunch3_today)
 function tad_lunch3_today($options)
