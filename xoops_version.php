@@ -21,7 +21,7 @@ global $xoopsConfig;
 
 //---模組基本資訊---//
 $modversion['name']        = _MI_TADLUNCH3_NAME;
-$modversion['version']     = (isset($_SESSION['xoops_version']) && $_SESSION['xoops_version'] >= 20511) ? '3.2.0-Stable' : '3.2';
+$modversion['version']     = (isset($_SESSION['xoops_version']) && $_SESSION['xoops_version'] >= 20511) ? '3.3.0-Stable' : '3.3';
 $modversion['description'] = _MI_TADLUNCH3_DESC;
 $modversion['author']      = _MI_TADLUNCH3_AUTHOR;
 $modversion['credits']     = _MI_TADLUNCH3_CREDITS;
