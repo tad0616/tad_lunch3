@@ -1,3 +1,7 @@
+Tad lunch3 3.3 (Released 2026-12-28)
+==================================================================
+1. Fix XOOPS 2.7.7 autoloader compatibility for module and tadtools classes
+
 Tad lunch3 3.2 (Released on 2026-12-11)
 ====================================
 1. Support XOOPS 2.5.11+ and PHP 8.3-8.5 (minimum requirements updated to PHP 8.3 and XOOPS 2.5.11)
